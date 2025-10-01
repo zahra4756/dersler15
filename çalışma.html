@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        let getCharacterData = async (id) => {
+            if (id == 0){
+                throw 'invalit id'
+            };
+
+            let res = await fetch('https://rickandmortyapi.com/api/character/${id}');
+            let data = await res.json();
+            return data.name;    
+        };
+
+        Promise.all([
+            getCharacterData(1),
+            getCharacterData(10),
+            getCharacterData(3),
+            getCharacterData(13),
+            getCharacterData(19),
+        ])
+    </script>
+</body>
+</html>
